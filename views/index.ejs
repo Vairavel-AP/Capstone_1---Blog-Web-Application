@@ -1,0 +1,58 @@
+<%- include('partials/header', { pageTitle: 'Home' }) %>
+
+<main class="main">
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="hero-label">A writer's journal</p>
+      <h1 class="hero-title">Your thoughts,<br><em>beautifully kept.</em></h1>
+      <p class="hero-sub"><%= posts.length %> <%= posts.length === 1 ? 'essay' : 'essays' %> written</p>
+    </div>
+    <div class="hero-rule"></div>
+  </header>
+
+  <% if (posts.length === 0) { %>
+    <section class="empty-state">
+      <div class="empty-icon">✦</div>
+      <h2>No posts yet</h2>
+      <p>The blank page awaits. <a href="/posts/new">Write something.</a></p>
+    </section>
+  <% } else { %>
+    <section class="posts-grid">
+      <% posts.forEach((post, i) => { %>
+        <article class="post-card <%= i === 0 ? 'post-card--featured' : '' %>" style="animation-delay: <%= i * 0.07 %>s">
+          <div class="post-card-meta">
+            <span class="post-card-category"><%= post.category %></span>
+            <time class="post-card-date"><%= formatDate(post.createdAt) %></time>
+          </div>
+          <h2 class="post-card-title">
+            <a href="/posts/<%= post.id %>"><%= post.title %></a>
+          </h2>
+          <p class="post-card-author">by <%= post.author %></p>
+          <p class="post-card-excerpt"><%= post.body.substring(0, 160).trim() %><%= post.body.length > 160 ? '…' : '' %></p>
+          <div class="post-card-actions">
+            <a href="/posts/<%= post.id %>" class="btn btn-read">Read →</a>
+            <div class="post-card-controls">
+              <a href="/posts/<%= post.id %>/edit" class="btn-icon" title="Edit">✎</a>
+              <form method="POST" action="/posts/<%= post.id %>/delete" class="delete-form">
+                <button type="button" class="btn-icon btn-delete" title="Delete" data-id="<%= post.id %>">✕</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </section>
+  <% } %>
+</main>
+
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal">
+    <p class="modal-title">Delete this post?</p>
+    <p class="modal-sub">This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" id="modalCancel">Cancel</button>
+      <button class="btn btn-confirm-delete" id="modalConfirm">Delete</button>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

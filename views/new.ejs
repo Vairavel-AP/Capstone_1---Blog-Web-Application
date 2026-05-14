@@ -1,0 +1,43 @@
+<%- include('partials/header', { pageTitle: 'New Post' }) %>
+
+<main class="main main--form">
+  <div class="form-header">
+    <a href="/" class="back-link">← Back</a>
+    <h1 class="form-title">Write something new</h1>
+    <p class="form-sub">Your words, your pace.</p>
+  </div>
+
+  <% if (error) { %>
+    <div class="alert"><%= error %></div>
+  <% } %>
+
+  <form class="post-form" method="POST" action="/posts">
+    <div class="form-row form-row--half">
+      <div class="field">
+        <label for="title">Title <span class="req">*</span></label>
+        <input type="text" id="title" name="title" placeholder="Give your essay a name…" required />
+      </div>
+      <div class="field">
+        <label for="author">Author</label>
+        <input type="text" id="author" name="author" placeholder="Your name (or a pen name)" />
+      </div>
+    </div>
+
+    <div class="field field--sm">
+      <label for="category">Category</label>
+      <input type="text" id="category" name="category" placeholder="e.g. Essays, Travel, Tech…" />
+    </div>
+
+    <div class="field">
+      <label for="body">Body <span class="req">*</span></label>
+      <textarea id="body" name="body" rows="16" placeholder="Write here. Use blank lines to separate paragraphs." required></textarea>
+    </div>
+
+    <div class="form-actions">
+      <a href="/" class="btn btn-cancel">Cancel</a>
+      <button type="submit" class="btn btn-publish">Publish Post</button>
+    </div>
+  </form>
+</main>
+
+<%- include('partials/footer') %>

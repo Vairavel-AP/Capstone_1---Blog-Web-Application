@@ -1,0 +1,43 @@
+<%- include('partials/header', { pageTitle: post.title }) %>
+
+<main class="main main--post">
+  <div class="post-hero">
+    <a href="/" class="back-link">← All Posts</a>
+    <div class="post-hero-meta">
+      <span class="post-card-category"><%= post.category %></span>
+      <time><%= formatDate(post.createdAt) %></time>
+    </div>
+    <h1 class="post-title"><%= post.title %></h1>
+    <p class="post-byline">by <strong><%= post.author %></strong></p>
+  </div>
+
+  <div class="post-rule"></div>
+
+  <div class="post-body">
+    <% post.body.split('\n\n').forEach(para => { %>
+      <% if (para.trim()) { %>
+        <p><%= para.trim() %></p>
+      <% } %>
+    <% }) %>
+  </div>
+
+  <div class="post-footer-actions">
+    <a href="/posts/<%= post.id %>/edit" class="btn btn-edit">Edit Post</a>
+    <form method="POST" action="/posts/<%= post.id %>/delete" class="delete-form">
+      <button type="button" class="btn btn-delete-post" data-id="<%= post.id %>">Delete Post</button>
+    </form>
+  </div>
+</main>
+
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal">
+    <p class="modal-title">Delete this post?</p>
+    <p class="modal-sub">This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" id="modalCancel">Cancel</button>
+      <button class="btn btn-confirm-delete" id="modalConfirm">Delete</button>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
